@@ -21,9 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero-portrait.webp" media="(max-width: 760px)">
-<link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-width: 761px)">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="preload" as="image" href="assets/hero-car-900.webp" imagesrcset="assets/hero-car-900.webp 900w, assets/hero-car.webp 1440w" imagesizes="(min-width: 761px) 100vh, 100vw">
+<link rel="stylesheet" href="styles.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +36,7 @@
   "email": "VisualEffx@yahoo.com",
   "image": [
     "https://gcwebdesigner1-sudo.github.io/visual-effx/assets/og.jpg",
-    "https://gcwebdesigner1-sudo.github.io/visual-effx/assets/vette-shop.webp",
+    "https://gcwebdesigner1-sudo.github.io/visual-effx/assets/hero-car.webp",
     "https://gcwebdesigner1-sudo.github.io/visual-effx/assets/silverado-ev.webp"
   ],
   "logo": "https://gcwebdesigner1-sudo.github.io/visual-effx/assets/logo.jpg",
@@ -132,10 +131,8 @@
 <main>
 <section class="hero" id="top" aria-label="Visual Effx">
   <div class="hero-plate">
-    <picture>
-      <source media="(min-width: 761px)" srcset="assets/hero-wide.webp">
-      <img src="assets/hero-portrait.webp" alt="Red GMC Sierra Denali parked in front of the Visual Effx shop on 1st Street in Idaho Falls" width="1200" height="1600" fetchpriority="high">
-    </picture>
+    <img class="plate-fill" src="assets/hero-car-blur.webp" alt="" aria-hidden="true">
+    <img class="plate-car" src="assets/hero-car-900.webp" srcset="assets/hero-car-900.webp 900w, assets/hero-car.webp 1440w" sizes="(min-width: 761px) 100vh, 100vw" alt="Gray Corvette Stingray with its hood and hatch open outside the Visual Effx shop at 320 1st St, Idaho Falls" width="1440" height="2560" fetchpriority="high">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy">
@@ -176,7 +173,7 @@
         <img data-key="wrap" src="assets/vette-stripes.webp" alt="" loading="lazy">
         <img data-key="lights" src="assets/gmc-headlight.webp" alt="" loading="lazy">
         <img data-key="acc" src="assets/red-truck-boards.webp" alt="" loading="lazy">
-        <img data-key="home" src="assets/vette-shop.webp" alt="" loading="lazy">
+        <img data-key="home" src="assets/hero-wide.webp" alt="" loading="lazy">
       </figure>
 
       <ol class="svc-list">
@@ -206,7 +203,7 @@
           <p>Running boards, LED and smoked tail lights, bed covers and leather interiors. We help you pick parts that fit the truck and the budget, then install them so nothing rattles.</p>
         </li>
         <li class="svc" data-key="home">
-          <img class="svc-thumb" src="assets/vette-shop-sm.webp" alt="Corvette with the hood up outside the Visual Effx shop sign" loading="lazy" width="640" height="1138">
+          <img class="svc-thumb" src="assets/hero-wide-sm.webp" alt="Storefront of the Visual Effx shop on 1st Street with a red GMC parked out front" loading="lazy" width="640" height="360">
           <h3>Home and business window film</h3>
           <p>Solar film for living rooms, offices and storefronts that cuts heat, glare and fading without losing the view. Privacy, decorative and security film are options too, with a manufacturer's limited lifetime warranty.</p>
         </li>
@@ -304,7 +301,7 @@
 
 <section class="shop" id="shop">
   <div class="shop-photo">
-    <img src="assets/vette-shop.webp" alt="Gray Corvette parked outside the Visual Effx shop at 320 1st St, Idaho Falls" loading="lazy" width="1300" height="2311">
+    <img src="assets/hero-portrait.webp" alt="Red GMC Sierra Denali parked under the Visual Effx sign at 320 1st St, Idaho Falls" loading="lazy" width="1200" height="1600">
   </div>
   <div class="shop-copy">
     <h2>Come by the shop.</h2>
@@ -417,6 +414,6 @@
   <a href="#quote" class="dock-quote">Free quote</a>
 </div>
 
-<script src="script.js?v=1" defer></script>
+<script src="script.js?v=2" defer></script>
 </body>
 </html>

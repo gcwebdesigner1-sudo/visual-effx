@@ -101,19 +101,37 @@ p { margin: 0 0 1em; }
 }
 .hero-plate { position: absolute; inset: -4% 0; z-index: -3; will-change: transform;
   transform: translate3d(0, calc(var(--p) * 18%), 0); }
-.hero-plate img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%;
-  transform: scale(calc(1.02 + var(--p) * 0.1));
-  animation: plate-in 2.8s var(--ease) both;
+/* the photo is tall, so it is shown whole and the leftover space is filled with a
+   blurred, darkened copy of itself: the full car always stays in frame */
+.plate-fill {
+  position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px);
+  object-fit: cover; object-position: 50% 0; filter: blur(38px) brightness(0.62) saturate(1.2);
 }
-@keyframes plate-in { from { scale: 1.14; filter: brightness(1.15) saturate(1.1); } to { scale: 1; filter: none; } }
+.plate-car {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: auto;
+  transform: scale(calc(1 + var(--p) * 0.08)); transform-origin: 50% 70%;
+  animation: plate-in 2.8s var(--ease) both;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 16%);
+}
+@media (min-width: 761px) {
+  .plate-car {
+    left: 50%; top: 0; bottom: auto; width: min(97vh, 100%); height: 100%;
+    object-fit: cover; object-position: 50% 27%;
+    translate: -50% 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 9%, #000 93%, transparent);
+  }
+  .plate-fill { object-position: 50% 52%; filter: blur(34px) brightness(0.62) saturate(1.2); }
+}
+@keyframes plate-in { from { scale: 1.12; filter: brightness(1.2) saturate(1.1); } to { scale: 1; filter: none; } }
 
 /* dark glass over the photo so the chrome name reads; it deepens as you scroll away */
 .hero-shade {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(ellipse 75% 45% at 50% 50%, rgba(5, 5, 7, 0.62), rgba(5, 5, 7, 0) 72%),
-    linear-gradient(180deg, rgba(5, 5, 7, 0.62) 0%, rgba(5, 5, 7, 0.34) 40%, rgba(5, 5, 7, 0.42) 70%, rgba(10, 10, 12, 0.96) 100%);
+    radial-gradient(ellipse 80% 34% at 50% 36%, rgba(5, 5, 7, 0.6), rgba(5, 5, 7, 0) 72%),
+    linear-gradient(180deg, rgba(5, 5, 7, 0.6) 0%, rgba(5, 5, 7, 0.3) 45%, rgba(5, 5, 7, 0.12) 62%, rgba(5, 5, 7, 0.3) 86%, rgba(10, 10, 12, 0.96) 100%);
   opacity: calc(1 + var(--p) * 0.6);
   animation: shade-in 1.8s 0.2s var(--ease) both;
 }
@@ -262,7 +280,7 @@ cite { font-style: normal; font-size: 14px; color: var(--ink-soft); }
 /* mobile */
 .shop { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); }
 .shop-photo { position: relative; overflow: hidden; min-height: 520px; }
-.shop-photo img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 40%;
+.shop-photo img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 8%;
   transform: translate3d(0, calc(var(--mp, 0) * 8%), 0); }
 .shop-copy { padding: clamp(56px, 8vw, 120px) var(--gutter); align-self: center; max-width: 620px; }
 .shop-copy h2 { margin-bottom: 24px; }
@@ -388,7 +406,6 @@ cite { font-style: normal; font-size: 14px; color: var(--ink-soft); }
 
 @media (max-width: 760px) {
   body { font-size: 16.5px; }
-  .hero-plate img { object-position: 50% 50%; }
   .hero h1 { font-size: clamp(40px, 13.4vw, 96px); }
   .hero-actions .btn { width: min(320px, 100%); }
   .gallery {
@@ -406,7 +423,7 @@ cite { font-style: normal; font-size: 14px; color: var(--ink-soft); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .hero-plate, .hero-copy, .shop-photo img { transform: none !important; }
   .hero-copy { opacity: 1 !important; }
-  .hero-plate img { transform: none !important; }
+  .plate-car { transform: none !important; }
   .rv { opacity: 1; transform: none; }
 }
 
@@ -422,4 +439,23 @@ cite { font-style: normal; font-size: 14px; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) {
   .swoosh { clip-path: none; }
   .h1-a::after, .h1-b::after { display: none; }
+}
+
+/* lift the name block so the car body sits clear underneath it */
+.hero-copy { margin-bottom: 14vh; }
+@media (min-width: 761px) {
+  /* desktop: name and buttons sit over the shop wall, the whole car shows below */
+  .hero { place-items: start center; }
+  .hero-copy { margin: 0; padding-top: calc(64px + 3vh); }
+  .hero h1 { font-size: clamp(58px, min(9vw, 15vh), 150px); }
+  .hero-actions { flex-direction: row; justify-content: center; gap: 26px; margin-top: 2.2vh; }
+  .hero-shade { background:
+    radial-gradient(ellipse 60% 34% at 50% 24%, rgba(5, 5, 7, 0.62), rgba(5, 5, 7, 0) 72%),
+    linear-gradient(180deg, rgba(5, 5, 7, 0.6) 0%, rgba(5, 5, 7, 0.3) 40%, rgba(5, 5, 7, 0.08) 58%, rgba(5, 5, 7, 0.18) 88%, rgba(10, 10, 12, 0.9) 100%); }
+}
+@media (max-width: 760px) {
+  .hero-copy { margin-bottom: 18vh; margin-bottom: 18svh; }
+}
+@media (max-width: 960px) {
+  .shop-photo img { inset: 0; height: 100%; transform: none; object-position: 50% 0; }
 }
