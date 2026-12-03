@@ -459,3 +459,17 @@ cite { font-style: normal; font-size: 14px; color: var(--ink-soft); }
 @media (max-width: 960px) {
   .shop-photo img { inset: 0; height: 100%; transform: none; object-position: 50% 0; }
 }
+
+/* Best of 2026 award */
+.award { margin: clamp(36px, 5vw, 56px) 0 0; max-width: 300px; }
+.award-seal { position: relative; width: min(240px, 64vw); aspect-ratio: 1; display: grid; place-items: center; }
+.award-wreath { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 18px rgba(212, 166, 64, 0.18)); }
+.award-text { position: relative; margin: 0; display: grid; justify-items: center; gap: 4px; text-align: center; padding-bottom: 16px; }
+.award-stars { color: #e2bb5a; font-size: 13px; letter-spacing: 0.22em; padding-left: 0.22em; }
+.award-text strong { font: 900 clamp(30px, 8.5vw, 40px)/0.92 var(--display); font-stretch: 125%; letter-spacing: -0.02em; text-transform: uppercase; width: 5.2ch;
+  background: linear-gradient(180deg, #fff 0%, #f3e2b0 55%, #c99a3a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.award-text span:last-child { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
+.award figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 960px) {
+  .reviews .rating { display: grid; justify-items: start; }
+}
