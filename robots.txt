@@ -16,4 +16,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://gcwebdesigner1-sudo.github.io/visual-effx/sitemap.xml
+Sitemap: https://visualeffxidahofalls.com/sitemap.xml

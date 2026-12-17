@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("assets/fonts/archivo.woff2") format("woff2");
+}
 :root {
   --canvas: #0a0a0c;
   --surface: #151517;
