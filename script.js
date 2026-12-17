@@ -9,8 +9,12 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   function onScroll() {
+    // read all layout first, then write, so the browser lays out once per frame
     var y = window.scrollY;
     var h = window.innerHeight;
+    var quoteTop = quote.getBoundingClientRect().top;
+    var r = (!reduce && mobilePhoto) ? mobilePhoto.getBoundingClientRect() : null;
+    var frameTop = (!touched && !reduce) ? frame.getBoundingClientRect().top : null;
     var p = clamp(y / h, 0, 1);
     if (!reduce) hero.style.setProperty('--p', p.toFixed(4));
     nav.classList.toggle('solid', y > h * 0.6);
@@ -19,14 +23,12 @@
       var tl = document.getElementById('tabs');
       if (tl.scrollLeft > 0) tl.scrollLeft = 0;
     }
-    var nearQuote = quote.getBoundingClientRect().top < h * 0.8;
-    dock.classList.toggle('show', y > h * 0.75 && !nearQuote);
-    if (!reduce && mobilePhoto) {
-      var r = mobilePhoto.getBoundingClientRect();
+    dock.classList.toggle('show', y > h * 0.75 && quoteTop >= h * 0.8);
+    if (r) {
       var mp = clamp((h - r.top) / (h + r.height), 0, 1) * 2 - 1;
       mobilePhoto.style.setProperty('--mp', mp.toFixed(3));
     }
-    shadeScroll();
+    if (frameTop !== null) shadeScroll(frameTop, h);
     ticking = false;
   }
   window.addEventListener('scroll', function () {
@@ -99,12 +101,9 @@
   chips.forEach(function (c) { c.addEventListener('click', function () { userSet(+c.getAttribute('data-vlt')); }); });
 
   // until someone touches it, the glass darkens from 70% to 20% as the section scrolls past
-  function shadeScroll() {
-    if (touched || reduce) return;
-    var r = frame.getBoundingClientRect();
-    var h = window.innerHeight;
+  function shadeScroll(top, h) {
     // starts when the window enters the bottom of the screen, finishes as it nears the top
-    var t = clamp((h - r.top) / (h * 0.8), 0, 1);
+    var t = clamp((h - top) / (h * 0.8), 0, 1);
     setVlt(70 - t * 50);
   }
   setVlt(reduce ? 35 : 70);
@@ -118,5 +117,5 @@
     rvEls.forEach(function (el) { el.classList.add('rv'); rvIO.observe(el); });
   }
 
-  onScroll();
+  requestAnimationFrame(onScroll);
 })();

@@ -86,7 +86,7 @@ p { margin: 0 0 1em; }
 .nav.solid .nav-brand { opacity: 1; transform: none; pointer-events: auto; }
 .nav-brand { gap: 6px; font-size: 17px; font-weight: 900; font-stretch: 125%; letter-spacing: -0.01em; }
 .vb-a { background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.vb-b { color: var(--red); }
+.vb-b { color: #ee3f48; }
 .nav nav { margin-left: auto; }
 .tabs { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .tabs a {
@@ -328,7 +328,7 @@ cite { font-style: normal; font-size: 14px; color: var(--ink-soft); }
 .quote .btn-ghost { color: var(--canvas); border-color: rgba(11, 11, 12, 0.25); }
 .nap { margin: 40px 0 0; display: grid; gap: 18px; }
 .nap div { display: grid; grid-template-columns: 80px 1fr; gap: 12px; }
-.nap dt { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #7a766c; padding-top: 3px; }
+.nap dt { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #5e5b53; padding-top: 3px; }
 .nap dd { margin: 0; font-weight: 600; }
 .quote-form { background: #fff; border-radius: 8px; padding: clamp(22px, 3vw, 36px); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.35); align-self: start; }
 .field { margin-bottom: 18px; }
