@@ -24,4 +24,6 @@ When you add a photo, export a WebP at full size plus an `-800` version and give
 
 ## Domain
 
+`pages.py` holds the copy for the service and town pages (window tint, clear bra, home film, Ammon, Rigby, Rexburg, Shelley, Blackfoot). `build.py` renders each to `<slug>/index.html` with the homepage quote form and footer, and rewrites `sitemap.xml`.
+
 `CNAME` points Pages at visualeffxidahofalls.com. DNS lives at Namecheap: four A records on `@` to 185.199.108-111.153 and a `www` CNAME to `gcwebdesigner1-sudo.github.io`.
